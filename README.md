@@ -191,7 +191,7 @@ tarmilian doctor     [--json]
 tarmilian init       [--force] [--dry-run]
 tarmilian render     --template PATH [--colors PATH] [--out PATH] [--strict] [--json]
 tarmilian watch      [--once] [--interval MS]
-tarmilian version
+tarmilian version    [--check] [--json]
 ```
 
 Exit codes: `0` success · `1` usage · `2` provider/config error ·
@@ -199,6 +199,27 @@ Exit codes: `0` success · `1` usage · `2` provider/config error ·
 
 `apply` is wallpaper-neutral and works without a desktop session, which makes
 it suitable for CI and container builds.
+
+### Update checks
+
+`tarmilian version --check` makes one HTTPS request to the GitHub releases API
+(through `curl`, falling back to `wget`) and reports whether a newer release
+exists:
+
+```console
+$ tarmilian version --check
+tarmilian 0.1.0
+commit:   unknown
+rustc:    1.85.0
+license:  MIT
+homepage: https://github.com/MAXxDEVIL/tarmilian
+update:   up to date (checked 2026-12-01T09:30:00Z)
+```
+
+The result is cached for 24 hours in
+`~/.local/state/tarmilian/update-check.json`. `tarmilian status` displays the
+cached result without touching the network, and `--json` works with both forms.
+A failed check exits `2`; `--json` still prints an `error` object.
 
 ## How it works
 

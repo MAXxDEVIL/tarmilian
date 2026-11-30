@@ -6,6 +6,16 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- `tarmilian version --check` reports whether a newer GitHub release exists,
+  with a 24-hour cache and `--json` output. `status` shows the cached result
+  without making a request.
+- `doctor` reports whether `curl` or `wget` is available for the opt-in check.
+- CI and release workflows verify that `Cargo.toml`, both PKGBUILDs and the
+  pushed tag agree on the version. Release notes list the current and previous
+  release before the generated changelog.
+
 ## [0.1.0] - 2026-11-30
 
 ### Added

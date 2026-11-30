@@ -3,7 +3,6 @@ name: Release
 on:
   push:
     tags: ["v*"]
-  workflow_dispatch:
 
 permissions:
   contents: write
@@ -12,8 +11,17 @@ env:
   CARGO_TERM_COLOR: always
 
 jobs:
+  verify:
+    name: verify version
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check tag against the package version
+        run: ./scripts/check-versions.sh
+
   binaries:
     name: binaries (${{ matrix.target }})
+    needs: verify
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -51,13 +59,20 @@ jobs:
     needs: binaries
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Build release notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./scripts/release-notes.sh "${GITHUB_REF_NAME}"
       - uses: actions/download-artifact@v4
         with:
           path: dist
           merge-multiple: true
       - uses: softprops/action-gh-release@v2
         with:
-          generate_release_notes: true
+          body_path: release-notes.md
           files: dist/*
 
   crates:

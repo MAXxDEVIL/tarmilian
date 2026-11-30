@@ -22,8 +22,12 @@ rendered configs under your home directory. Relevant concerns:
 - **Hooks execute the binary.** `tarmilian install` writes a small shell hook
   that runs `tarmilian apply`. The hook is generated, marked executable, and
   recorded in the manifest for removal by `uninstall`.
-- **No network access at runtime.** The tool never downloads anything; updates
-  arrive through your package manager.
+- **No network access by default.** `install`, `apply`, `status`, `watch` and
+  `doctor` never download anything. The only request is the opt-in
+  `tarmilian version --check`, which queries the GitHub releases API through
+  `curl` or `wget` and caches the result for 24 hours under
+  `$XDG_STATE_HOME/tarmilian/`. Upgrades otherwise arrive through your package
+  manager.
 - **File permissions.** Rendered files are written with mode `0644`. Backups
   keep their original permissions.
 

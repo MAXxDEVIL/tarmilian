@@ -7,11 +7,18 @@ git tag -a v0.1.1 -m "tarmilian 0.1.1"
 git push origin v0.1.1
 ```
 
+The tag must match the version in `Cargo.toml` and both PKGBUILDs. The CI
+`version consistency` job checks the files on every push, and the release
+workflow's `verify version` job rejects a mismatched tag before any binary is
+built.
+
 `.github/workflows/release.yml` then:
 
 1. Cross-compiles static `x86_64` and `aarch64` musl binaries.
 2. Publishes them (with `.sha256` files) to a GitHub release.
-3. Optionally publishes to crates.io and PyPI, if enabled below.
+3. Builds release notes that name the current and previous release, followed
+   by GitHub's generated changelog.
+4. Optionally publishes to crates.io and PyPI, if enabled below.
 
 ## GitHub
 
@@ -71,6 +78,7 @@ the musl binary. After a release:
 
 ## Checklist
 
+- [ ] `./scripts/check-versions.sh`
 - [ ] `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`,
       `cargo test`, `cargo deny check`
 - [ ] `cargo +1.85.0 check --all-targets --locked`

@@ -43,12 +43,15 @@ pub fn from_unix(seconds: i64) -> Utc {
     }
 }
 
-pub fn now() -> Utc {
-    let seconds = SystemTime::now()
+pub fn now_secs() -> i64 {
+    SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .map(|duration| duration.as_secs() as i64)
-        .unwrap_or_default();
-    from_unix(seconds)
+        .unwrap_or_default()
+}
+
+pub fn now() -> Utc {
+    from_unix(now_secs())
 }
 
 impl Utc {

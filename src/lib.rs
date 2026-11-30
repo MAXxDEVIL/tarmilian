@@ -16,4 +16,5 @@ pub mod paths;
 pub mod runner;
 pub mod status;
 pub mod template;
+pub mod update;
 pub mod watch;

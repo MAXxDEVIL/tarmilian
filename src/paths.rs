@@ -87,6 +87,10 @@ impl Paths {
         self.state_dir().join("tarmilian.log")
     }
 
+    pub fn update_cache_file(&self) -> PathBuf {
+        self.state_dir().join("update-check.json")
+    }
+
     pub fn omarchy_state_dir(&self) -> PathBuf {
         self.state.join("omarchy/current")
     }

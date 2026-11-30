@@ -13,6 +13,7 @@ use crate::log::Logger;
 use crate::palette::detect::{self, Candidate};
 use crate::paths::Paths;
 use crate::runner::ProcessRunner;
+use crate::update;
 
 #[derive(Serialize)]
 struct CandidateStatus {
@@ -51,6 +52,7 @@ struct StatusReport {
     hooks: Vec<HookStatus>,
     candidates: Vec<CandidateStatus>,
     drift: bool,
+    update: update::Report,
     error: Option<String>,
 }
 
@@ -89,6 +91,7 @@ pub fn status(paths: &Paths, config: &Config, logger: &Logger, json: bool) -> Re
         hooks: Vec::new(),
         candidates: candidates.iter().map(candidate_status).collect(),
         drift: false,
+        update: update::cached(paths),
         error: None,
     };
 
@@ -186,6 +189,11 @@ pub fn status(paths: &Paths, config: &Config, logger: &Logger, json: bool) -> Re
         } else {
             "no (run `tarmilian install`)"
         }
+    );
+    println!(
+        "version   {}  {}",
+        report.update.current,
+        update::summary(&report.update)
     );
 
     if !report.apps.is_empty() {
@@ -347,6 +355,17 @@ pub fn doctor(paths: &Paths, config: &Config, logger: &Logger, json: bool) -> Re
             ));
         }
     }
+
+    let update_tool = which("curl").or_else(|| which("wget"));
+    checks.push(check(
+        "update check",
+        update_tool.is_some(),
+        false,
+        match update_tool {
+            Some(path) => format!("{}; `tarmilian version --check`", path.display()),
+            None => "neither curl nor wget found; `version --check` unavailable".to_string(),
+        },
+    ));
 
     let state_dir = paths.state_dir();
     let writable = fs::create_dir_all(&state_dir)

@@ -16,6 +16,7 @@ use crate::paths::Paths;
 use crate::runner::ProcessRunner;
 use crate::status;
 use crate::template::{self, Context as TemplateContext};
+use crate::update;
 use crate::watch::{self, WatchOptions};
 
 const PROVIDERS: &str = "omarchy, wallust, pywal, base16, kde, gnome, file (default: auto-detect)";
@@ -78,8 +79,19 @@ pub enum Command {
     Render(RenderArgs),
     /// Keep re-applying whenever the desktop palette changes.
     Watch(WatchArgs),
-    /// Print version and build information.
-    Version,
+    /// Print version and build information, optionally checking for updates.
+    Version(VersionArgs),
+}
+
+#[derive(Args, Debug, Default)]
+pub struct VersionArgs {
+    /// Check GitHub for a newer release (one HTTPS request, cached for 24 hours).
+    #[arg(long)]
+    pub check: bool,
+
+    /// Print a machine-readable report.
+    #[arg(long)]
+    pub json: bool,
 }
 
 #[derive(Args, Debug, Default)]
@@ -297,21 +309,64 @@ fn dispatch(command: Command, paths: &Paths, config: &Config, logger: &Logger) -
                 },
             )
         }
-        Command::Version => {
-            println!("tarmilian {}", env!("CARGO_PKG_VERSION"));
-            println!(
-                "commit:   {}",
-                option_env!("TARMILLIAN_COMMIT").unwrap_or("unknown")
-            );
-            println!(
-                "rustc:    {}",
-                option_env!("TARMILLIAN_RUSTC").unwrap_or("unknown")
-            );
-            println!("license:  MIT");
-            println!("homepage: {}", env!("CARGO_PKG_REPOSITORY"));
-            Ok(0)
-        }
+        Command::Version(args) => version_command(paths, logger, args),
     }
+}
+
+fn version_command(paths: &Paths, logger: &Logger, args: VersionArgs) -> Result<i32> {
+    let report = if args.check {
+        match update::check(paths, &ProcessRunner) {
+            Ok(report) => report,
+            Err(error) => {
+                if args.json {
+                    let payload = serde_json::json!({
+                        "name": "tarmilian",
+                        "version": update::current_version(),
+                        "commit": option_env!("TARMILLIAN_COMMIT"),
+                        "rustc": option_env!("TARMILLIAN_RUSTC"),
+                        "license": "MIT",
+                        "homepage": env!("CARGO_PKG_REPOSITORY"),
+                        "update": null,
+                        "error": format!("{error:#}"),
+                    });
+                    println!("{}", serde_json::to_string_pretty(&payload)?);
+                } else {
+                    logger.error(format!("update check failed: {error:#}"));
+                }
+                return Ok(2);
+            }
+        }
+    } else {
+        update::cached(paths)
+    };
+
+    if args.json {
+        let payload = serde_json::json!({
+            "name": "tarmilian",
+            "version": report.current,
+            "commit": option_env!("TARMILLIAN_COMMIT"),
+            "rustc": option_env!("TARMILLIAN_RUSTC"),
+            "license": "MIT",
+            "homepage": env!("CARGO_PKG_REPOSITORY"),
+            "update": &report,
+        });
+        println!("{}", serde_json::to_string_pretty(&payload)?);
+        return Ok(0);
+    }
+
+    println!("tarmilian {}", report.current);
+    println!(
+        "commit:   {}",
+        option_env!("TARMILLIAN_COMMIT").unwrap_or("unknown")
+    );
+    println!(
+        "rustc:    {}",
+        option_env!("TARMILLIAN_RUSTC").unwrap_or("unknown")
+    );
+    println!("license:  MIT");
+    println!("homepage: {}", env!("CARGO_PKG_REPOSITORY"));
+    println!("update:   {}", update::summary(&report));
+    Ok(0)
 }
 
 fn install_command(

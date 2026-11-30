@@ -33,6 +33,14 @@ jobs:
       - name: Build release
         run: cargo build --release --locked
 
+  versions:
+    name: version consistency
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check versions
+        run: ./scripts/check-versions.sh
+
   msrv:
     name: MSRV (1.85)
     runs-on: ubuntu-latest

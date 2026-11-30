@@ -7,3 +7,5 @@ wheels/
 .venv/
 __pycache__/
 .pytest_cache/
+
+/release-notes.md
