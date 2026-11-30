@@ -50,6 +50,10 @@ wallust, pywal, base16, KDE and GNOME alike.
 
 ## Install
 
+> The registry packages below are produced by the release workflow. Until the
+> first crates.io / PyPI / AUR publication, use the prebuilt binaries, or build
+> from source with `cargo install --path .`.
+
 ### Arch / Omarchy
 
 ```console
@@ -233,7 +237,8 @@ UPDATE_SNAPSHOTS=1 cargo test   # refresh golden renders
 
 The test suite uses fake `HOME`/`XDG_*` trees, a mock `gsettings` runner, and
 golden renders for Omarchy, Catppuccin and Gruvbox. See
-[CONTRIBUTING.md](CONTRIBUTING.md).
+[CONTRIBUTING.md](CONTRIBUTING.md), and [docs/releasing.md](docs/releasing.md)
+for cutting a release.
 
 ## License
 
