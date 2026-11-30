@@ -13,3 +13,6 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    ignore:
+      # The MSRV job pins an exact toolchain on purpose.
+      - dependency-name: dtolnay/rust-toolchain

@@ -63,6 +63,9 @@ jobs:
   crates:
     name: crates.io
     needs: github-release
+    # Requires a CARGO_REGISTRY_TOKEN secret and the PUBLISH_CRATES_IO
+    # repository variable set to "true" (see docs/releasing.md).
+    if: vars.PUBLISH_CRATES_IO == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -76,6 +79,9 @@ jobs:
   pypi:
     name: PyPI wheel
     needs: github-release
+    # Requires a PyPI trusted publisher and the PUBLISH_PYPI repository
+    # variable set to "true" (see docs/releasing.md).
+    if: vars.PUBLISH_PYPI == 'true'
     runs-on: ubuntu-latest
     permissions:
       id-token: write
@@ -90,3 +96,5 @@ jobs:
         with:
           packages-dir: dist
           skip-existing: true
+          # The trusted publisher is configured on PyPI for this repository
+          # and the `release.yml` workflow.

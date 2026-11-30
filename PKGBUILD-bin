@@ -11,8 +11,8 @@ conflicts=('tarmilian')
 options=('!strip')
 source_x86_64=("$pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/tarmilian-$pkgver-x86_64-unknown-linux-musl.tar.gz")
 source_aarch64=("$pkgname-$pkgver-aarch64.tar.gz::$url/releases/download/v$pkgver/tarmilian-$pkgver-aarch64-unknown-linux-musl.tar.gz")
-sha256sums_x86_64=('SKIP')
-sha256sums_aarch64=('SKIP')
+sha256sums_x86_64=('c96c63168e659fcd77d71748265a89812829d6049f5b8f322264a0b9d5d5fe2c')
+sha256sums_aarch64=('3776fef0fce49f4354a65ca7d07df097710aa9575186e737cb45c75f0463b7b6')
 
 package() {
   local name="tarmilian-$pkgver-$CARCH"

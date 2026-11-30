@@ -9,7 +9,7 @@ license=('MIT')
 depends=()
 makedepends=('cargo' 'rust')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('SKIP')
+sha256sums=('26cee5109a228583396495131c9430c0f416f931e81b01d4b24c1ca319f34d71')
 
 prepare() {
   cd "$pkgname-$pkgver"

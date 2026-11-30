@@ -58,6 +58,11 @@ Third-party apps do not need code: they can be declared in `config.toml` with
 Short imperative subject lines (`render nested fastfetch paths`), one logical
 change per commit. Separate refactors from behaviour changes.
 
+## Releasing
+
+Maintainers: see [docs/releasing.md](docs/releasing.md) for tagging, crates.io,
+PyPI and AUR steps.
+
 ## Reporting bugs
 
 Use the issue form and include:
