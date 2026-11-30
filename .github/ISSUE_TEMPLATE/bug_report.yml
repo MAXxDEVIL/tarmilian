@@ -1,0 +1,62 @@
+name: Bug report
+description: Report a crash, a wrong colour, a broken install, or a detection failure.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Please run `tarmilian doctor --json` and
+        `tarmilian status --json` and paste the output below — it answers most
+        detection questions immediately.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Include the command you ran and the output.
+      placeholder: |
+        $ tarmilian apply
+        ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Diagnostics
+      description: Output of `tarmilian version`, `tarmilian doctor --json` and `tarmilian status --json`.
+      render: json
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: OS / distribution and desktop
+      placeholder: Omarchy 4.0 (Hyprland) on Arch Linux
+    validations:
+      required: true
+  - type: input
+    id: provider
+    attributes:
+      label: Provider
+      placeholder: omarchy
+  - type: textarea
+    id: palette
+    attributes:
+      label: Palette (optional)
+      description: The relevant `colors.toml` / `colors.json`, redacted if needed.
+      render: toml
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues.
+          required: true
+        - label: I am running the latest release.
+          required: true

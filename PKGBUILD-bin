@@ -1,0 +1,28 @@
+# Maintainer: MAXxDEVIL <maxxdevil@users.noreply.github.com>
+pkgname=tarmilian-bin
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Make Starship and Fastfetch follow your desktop palette (prebuilt binary)"
+arch=('x86_64' 'aarch64')
+url="https://github.com/MAXxDEVIL/tarmilian"
+license=('MIT')
+provides=('tarmilian')
+conflicts=('tarmilian')
+options=('!strip')
+source_x86_64=("$pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/tarmilian-$pkgver-x86_64-unknown-linux-musl.tar.gz")
+source_aarch64=("$pkgname-$pkgver-aarch64.tar.gz::$url/releases/download/v$pkgver/tarmilian-$pkgver-aarch64-unknown-linux-musl.tar.gz")
+sha256sums_x86_64=('SKIP')
+sha256sums_aarch64=('SKIP')
+
+package() {
+  local name="tarmilian-$pkgver-$CARCH"
+  if [[ "$CARCH" == "x86_64" ]]; then
+    name="tarmilian-$pkgver-x86_64-unknown-linux-musl"
+  else
+    name="tarmilian-$pkgver-aarch64-unknown-linux-musl"
+  fi
+  install -Dm755 "$srcdir/$name/tarmilian" "$pkgdir/usr/bin/tarmilian"
+  install -Dm644 "$srcdir/$name/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 "$srcdir/$name/README.md" "$pkgdir/usr/share/doc/$pkgname/README.md"
+  install -Dm644 "$srcdir/$name/CHANGELOG.md" "$pkgdir/usr/share/doc/$pkgname/CHANGELOG.md"
+}

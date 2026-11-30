@@ -1,0 +1,26 @@
+{
+  "wallpaper": "/home/user/Pictures/forest.jpg",
+  "special": {
+    "background": "#1b1b1b",
+    "foreground": "#e6e6e6",
+    "cursor": "#e6e6e6"
+  },
+  "colors": {
+    "color0": "#1b1b1b",
+    "color1": "#cc6666",
+    "color2": "#8ab387",
+    "color3": "#e5c07b",
+    "color4": "#7c9fd0",
+    "color5": "#c39ac9",
+    "color6": "#6fb3b8",
+    "color7": "#c8c8c8",
+    "color8": "#3a3a3a",
+    "color9": "#d97777",
+    "color10": "#9ec99b",
+    "color11": "#eccf8e",
+    "color12": "#8fb2dd",
+    "color13": "#d0acd6",
+    "color14": "#84c4c9",
+    "color15": "#e6e6e6"
+  }
+}

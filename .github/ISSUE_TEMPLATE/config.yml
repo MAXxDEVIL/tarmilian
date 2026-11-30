@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question or help
+    url: https://github.com/MAXxDEVIL/tarmilian/discussions
+    about: Ask for help with a provider, template or installation.
+  - name: Security report
+    url: https://github.com/MAXxDEVIL/tarmilian/security/advisories/new
+    about: Report a vulnerability privately.

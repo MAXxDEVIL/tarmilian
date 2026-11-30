@@ -1,0 +1,29 @@
+[build-system]
+requires = ["maturin>=1.7,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "tarmilian"
+description = "Make your shell prompt and system info follow your desktop palette"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "MAXxDEVIL" }]
+keywords = ["theme", "starship", "fastfetch", "omarchy", "pywal"]
+classifiers = [
+  "Environment :: Console",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Rust",
+  "Topic :: Utilities",
+]
+dynamic = ["version"]
+
+[project.urls]
+Homepage = "https://github.com/MAXxDEVIL/tarmilian"
+Repository = "https://github.com/MAXxDEVIL/tarmilian"
+Changelog = "https://github.com/MAXxDEVIL/tarmilian/blob/main/CHANGELOG.md"
+
+[tool.maturin]
+bindings = "bin"
+strip = true
